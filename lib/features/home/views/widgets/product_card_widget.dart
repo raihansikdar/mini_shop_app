@@ -19,31 +19,31 @@ class ProductCardWidget extends StatelessWidget {
 
     final imageUrl = product.thumbnail;
 
-    return CustomContainerComponent(
-      backgroundColor: context.colors.cardColor,
-      borderRadius: BorderRadius.circular(12.r),
-      border: Border.all(color: context.colors.cardBorderColor.withValues(alpha: 0.6)),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withValues(alpha: 0.04),
-          blurRadius: 12.r,
-          offset: Offset(0, 2.h),
-        ),
-      ],
-      child: Stack(
-        children: [
-          GestureDetector(
-            onTap: (){
-              context.push(
-                RoutesPath.productDetailsScreen,
-                extra: {
-                  'id': product.id,
-                  'thumbnail': product.thumbnail,
-                  'images': product.images ?? <String>[],
-                },
-              );
-            },
-            child: Column(
+    return GestureDetector(
+      onTap: (){
+        context.push(
+          RoutesPath.productDetailsScreen,
+          extra: {
+            'id': product.id,
+            'thumbnail': product.thumbnail,
+            'images': product.images ?? <String>[],
+          },
+        );
+      },
+      child: CustomContainerComponent(
+        backgroundColor: context.colors.cardColor,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: context.colors.cardBorderColor.withValues(alpha: 0.6)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 12.r,
+            offset: Offset(0, 2.h),
+          ),
+        ],
+        child: Stack(
+          children: [
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
@@ -124,26 +124,26 @@ class ProductCardWidget extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          Positioned(
-              right: 0,
-              bottom: 0,
-              child: CustomContainerComponent(
-                backgroundColor: context.colors.primaryColor,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(12.r),
-                  topRight: Radius.circular(0.r),
-                  bottomLeft: Radius.circular(0.r),
-                  bottomRight: Radius.circular(12.r),
-                ),
-                child: Padding(
-                  padding:  EdgeInsets.all(4.r),
-                  child: Icon(Icons.add,color: AppColors.whiteColor,),
-                ),
-              )
-          )
+            Positioned(
+                right: 0,
+                bottom: 0,
+                child: CustomContainerComponent(
+                  backgroundColor: context.colors.primaryColor,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(12.r),
+                    topRight: Radius.circular(0.r),
+                    bottomLeft: Radius.circular(0.r),
+                    bottomRight: Radius.circular(12.r),
+                  ),
+                  child: Padding(
+                    padding:  EdgeInsets.all(4.r),
+                    child: Icon(Icons.add,color: AppColors.whiteColor,),
+                  ),
+                )
+            )
 
-        ],
+          ],
+        ),
       ),
     );
   }
