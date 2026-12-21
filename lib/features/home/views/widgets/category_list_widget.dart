@@ -6,9 +6,10 @@ import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 import 'package:mini_shop_app/features/category/model/category_model.dart';
 
 class CategoryListWidget extends StatelessWidget {
-  const CategoryListWidget({super.key, required this.category});
+  const CategoryListWidget({super.key, this.category, this.name});
 
-  final CategoryListModel category;
+  final CategoryListModel? category;
+  final String? name;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class CategoryListWidget extends StatelessWidget {
       border: Border.all(color: context.colors.cardBorderColor),
       child: Center(
         child: CustomText(
-          text: category.name ?? category.slug ?? '',
+          text: name ?? category?.name ?? category?.slug ?? '',
           fontSize: 14.sp,
           color: context.colors.textPrimaryColor,
         ),

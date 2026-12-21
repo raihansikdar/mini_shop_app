@@ -45,11 +45,14 @@ class HomeScreen extends ConsumerWidget {
               data: (categories) => ListView.separated(
                 padding: EdgeInsets.symmetric(horizontal: 12.w),
                 scrollDirection: Axis.horizontal,
-                itemCount: categories.length,
+                itemCount: categories.length + 1,
                 separatorBuilder: (context, index) => SizedBox(width: 8.w),
-                itemBuilder: (context, index) => CategoryListWidget(
-                  category: categories[index],
-                ),
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return const CategoryListWidget(name: 'All');
+                  }
+                  return CategoryListWidget(category: categories[index - 1]);
+                },
               ),
             ),
           ),
