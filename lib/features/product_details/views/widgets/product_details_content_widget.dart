@@ -28,6 +28,7 @@ class ProductDetailsContentWidget extends StatelessWidget {
           ProductDetailsImageGalleryWidget(
             images: product.images ?? [],
             thumbnail: product.thumbnail,
+            id: product.id,
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(12.w, 6.h, 12.w, 12.h),
@@ -40,14 +41,14 @@ class ProductDetailsContentWidget extends StatelessWidget {
                     CustomContainerComponent(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
-                        vertical: 6.h,
+                        vertical: 4.h,
                       ),
                       backgroundColor: context.colors.tabBackGroundColor,
                       borderRadius: BorderRadius.circular(30.r),
                       child: CustomText(
                         text: brand,
                         color: context.colors.textSecondaryColor,
-                        fontSize: 11.sp,
+                        fontSize: 12.sp,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.1,
                       ),
@@ -78,11 +79,11 @@ class ProductDetailsContentWidget extends StatelessWidget {
                 CustomText(
                   text: product.title ?? 'Product',
                   color: context.colors.textPrimaryColor,
-                  fontSize: 18.sp,
+                  fontSize: 20.sp,
                   height: 1.12,
                   fontWeight: FontWeight.bold,
                 ),
-                Gap(8.h),
+                Gap(6.h),
                 Row(
                   children: [
                     CustomContainerComponent(
@@ -91,16 +92,16 @@ class ProductDetailsContentWidget extends StatelessWidget {
                       backgroundColor: const Color(0xFF1CA66A),
                       borderRadius: BorderRadius.circular(99.r),
                     ),
-                    Gap(8.w),
+                    Gap(4.w),
                     CustomText(
                       text: '${product.stock ?? 0} in stock',
                       color: const Color(0xFF168353),
-                      fontSize: 13.sp,
+                      fontSize: 12.sp,
                       fontWeight: FontWeight.w600,
                     ),
                   ],
                 ),
-                Gap(8.h),
+                Gap(6.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [

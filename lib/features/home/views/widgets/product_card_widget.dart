@@ -44,18 +44,20 @@ class ProductCardWidget extends StatelessWidget {
                     width: double.infinity,
 
                     backgroundColor: context.colors.primaryColor.withValues(alpha: 0.08),
-                    // borderRadius: BorderRadius.only(topLeft: Radius.circular(12.h),topRight: Radius.circular(12.h)),
-                  //  padding: EdgeInsets.all(12.w),
+
                     child: imageUrl == null || imageUrl.isEmpty
                         ? Icon(Icons.image_outlined, size: 42.w)
                         : Stack(
                           children: [
-                            CachedNetworkImageComponent(
-                                            imageUrl: imageUrl,
-                                            fit: BoxFit.contain,
-                                            aspectRatio: 1,
-                                            borderRadius: BorderRadius.circular(12.r),
-                                          ),
+                            Hero(
+                              tag: 'product-${product.id}',
+                              child: CachedNetworkImageComponent(
+                                              imageUrl: imageUrl,
+                                              fit: BoxFit.contain,
+                                              aspectRatio: 1,
+                                              borderRadius: BorderRadius.circular(12.r),
+                                            ),
+                            ),
 
                             Positioned(
                                 right: 5.w,

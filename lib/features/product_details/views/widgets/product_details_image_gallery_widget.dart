@@ -9,10 +9,12 @@ class ProductDetailsImageGalleryWidget extends StatefulWidget {
     super.key,
     required this.images,
     this.thumbnail,
+    this.id,
   });
 
   final List<String> images;
   final String? thumbnail;
+  final int? id;
 
   @override
   State<ProductDetailsImageGalleryWidget> createState() => _ProductDetailsImageGalleryWidgetState();
@@ -56,14 +58,17 @@ class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGa
             ),
             itemBuilder: (context, index, realIndex) => Container(
               width: double.infinity,
-              color: context.colors.tabBackGroundColor,
+              color: context.colors.primaryColor.withValues(alpha: 0.08),
               alignment: Alignment.center,
-              child: CachedNetworkImageComponent(
-                imageUrl: images[index],
-                width: double.infinity,
-                height: 260.h,
-                fit: BoxFit.contain,
-                aspectRatio: 1,
+              child: Hero(
+                tag: 'product-${widget.id}',
+                child: CachedNetworkImageComponent(
+                  imageUrl: images[index],
+                  width: double.infinity,
+                  height: 260.h,
+                  fit: BoxFit.contain,
+                  aspectRatio: 1,
+                ),
               ),
             ),
           ),
