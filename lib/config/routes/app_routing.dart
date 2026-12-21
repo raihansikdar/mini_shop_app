@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/features/home/views/screen/home_screen.dart';
 import 'package:mini_shop_app/features/product_details/views/screen/product_details_screen.dart';
+import 'package:mini_shop_app/features/cart/views/cart_screen.dart';
 
 enum PageTransition {
   fade,
@@ -55,6 +56,15 @@ class AppRouting {
           transition: PageTransition.rightToLeft,
         );
        }
+      ),
+      GoRoute(
+        path: RoutesPath.cartScreen,
+        pageBuilder: (context, state) => _buildPage(
+          context,
+          state,
+          const CartScreen(),
+          transition: PageTransition.rightToLeft,
+        ),
       ),
     ],
   );
