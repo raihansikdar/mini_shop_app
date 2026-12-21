@@ -19,9 +19,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
   void initState() {
     super.initState();
     Future.microtask(() {
-      ref
-          .read(productDetailsProvider.notifier)
-          .getProductDetails(id: widget.productId);
+      ref.read(productDetailsProvider.notifier).getProductDetails(id: widget.productId);
     });
   }
 
@@ -30,7 +28,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
     final productDetailsAsync = ref.watch(productDetailsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Product Details')),
+
       body: productDetailsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, stackTrace) => Center(

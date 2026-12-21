@@ -30,7 +30,7 @@ class ProductDetailsContentWidget extends StatelessWidget {
             thumbnail: product.thumbnail,
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(22.w, 24.h, 22.w, 32.h),
+            padding: EdgeInsets.fromLTRB(12.w, 6.h, 12.w, 12.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -39,35 +39,34 @@ class ProductDetailsContentWidget extends StatelessWidget {
                   children: [
                     CustomContainerComponent(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 14.w,
-                        vertical: 8.h,
+                        horizontal: 10.w,
+                        vertical: 6.h,
                       ),
                       backgroundColor: context.colors.tabBackGroundColor,
                       borderRadius: BorderRadius.circular(30.r),
                       child: CustomText(
                         text: brand,
                         color: context.colors.textSecondaryColor,
-                        fontSize: 13.sp,
+                        fontSize: 11.sp,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.1,
                       ),
                     ),
                     CustomContainerComponent(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 8.h,
+                        horizontal: 10.w,
+                        vertical: 4.h,
                       ),
                       backgroundColor: const Color(0xFFFFF3DA),
                       borderRadius: BorderRadius.circular(30.r),
                       child: Row(
                         children: [
-                          const Icon(Icons.star_rounded,
-                              color: Color(0xFFFFA21A)),
+                           Icon(Icons.star_rounded, color: Color(0xFFFFA21A),size: 15.sp,),
                           Gap(4.w),
                           CustomText(
                             text: (product.rating ?? 0).toStringAsFixed(1),
                             color: context.colors.textPrimaryColor,
-                            fontSize: 15.sp,
+                            fontSize: 12.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ],
@@ -75,15 +74,15 @@ class ProductDetailsContentWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-                Gap(24.h),
+                Gap(6.h),
                 CustomText(
                   text: product.title ?? 'Product',
                   color: context.colors.textPrimaryColor,
-                  fontSize: 30.sp,
+                  fontSize: 18.sp,
                   height: 1.12,
                   fontWeight: FontWeight.bold,
                 ),
-                Gap(18.h),
+                Gap(8.h),
                 Row(
                   children: [
                     CustomContainerComponent(
@@ -96,26 +95,26 @@ class ProductDetailsContentWidget extends StatelessWidget {
                     CustomText(
                       text: '${product.stock ?? 0} in stock',
                       color: const Color(0xFF168353),
-                      fontSize: 16.sp,
+                      fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
                     ),
                   ],
                 ),
-                Gap(26.h),
+                Gap(8.h),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     CustomText(
                       text: '\$${discountedPrice.toStringAsFixed(2)}',
                       color: const Color(0xFFE52B21),
-                      fontSize: 38.sp,
+                      fontSize: 24.sp,
                       fontWeight: FontWeight.bold,
                     ),
                     Gap(12.w),
                     CustomText(
                       text: '\$${price.toStringAsFixed(2)}',
                       color: context.colors.textSecondaryColor,
-                      fontSize: 17.sp,
+                      fontSize: 14.sp,
                       decoration: TextDecoration.lineThrough,
                     ),
                     if (discountPercentage > 0) ...[
@@ -127,28 +126,28 @@ class ProductDetailsContentWidget extends StatelessWidget {
                         child: CustomText(
                           text: '${discountPercentage.toStringAsFixed(0)}% OFF',
                           color: const Color(0xFFC6261D),
-                          fontSize: 13.sp,
+                          fontSize: 11.sp,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ],
                   ],
                 ),
-                Gap(26.h),
                 Divider(color: context.colors.cardBorderColor),
-                Gap(18.h),
                 CustomText(
                   text: 'Description',
                   color: context.colors.textPrimaryColor,
-                  fontSize: 20.sp,
+                  fontSize: 18.sp,
                   fontWeight: FontWeight.bold,
+
                 ),
-                Gap(12.h),
+                Gap(4.h),
                 CustomText(
                   text: product.description ?? 'No description available.',
                   color: context.colors.textSecondaryColor,
-                  fontSize: 17.sp,
-                  height: 1.65,
+                  fontSize: 14.sp,
+                  height: 1.55,
+                  maxLines: 10,
                 ),
               ],
             ),

@@ -31,17 +31,17 @@ class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGa
 
     if (images.isEmpty) {
       return Container(
-        height: 320.h,
+        height: 260.h,
         width: double.infinity,
         color: context.colors.tabBackGroundColor,
         alignment: Alignment.center,
         child: Icon(Icons.image_outlined,
-            size: 56.w, color: context.colors.textSecondaryColor),
+            size: 44.w, color: context.colors.textSecondaryColor),
       );
     }
 
     return SizedBox(
-      height: 320.h,
+      height: 260.h,
       child: Stack(
         alignment: Alignment.bottomCenter,
         children: [
@@ -49,7 +49,7 @@ class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGa
             carouselController: _carouselController,
             itemCount: images.length,
             options: CarouselOptions(
-              height: 320.h,
+              height: 260.h,
               viewportFraction: 1,
               enableInfiniteScroll: images.length > 1,
               onPageChanged: (index, reason) => setState(() => _currentImageIndex = index),
@@ -61,7 +61,7 @@ class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGa
               child: CachedNetworkImageComponent(
                 imageUrl: images[index],
                 width: double.infinity,
-                height: 320.h,
+                height: 260.h,
                 fit: BoxFit.contain,
                 aspectRatio: 1,
               ),
