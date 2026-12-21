@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mini_shop_app/core/component/custom_text/custom_text.dart';
 import 'package:mini_shop_app/core/component/custom_text_form_field/custom_text_form_field_component.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
+import 'package:mini_shop_app/core/utility/common_riverpod/theme/theme_provider.dart';
 import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/features/category/riverpod/category_list/category_provider.dart';
 import 'package:mini_shop_app/features/category/riverpod/category_product/category_product_provider.dart';
@@ -39,8 +41,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Shop'),
+        title:  CustomText(text: 'Mini Shop',fontSize: 24.sp,),
         centerTitle: false,
+        actions: [
+          IconButton(
+            onPressed: () => ref.read(themeProvider.notifier).changeTheme(),
+            icon: Icon(
+              ref.watch(themeProvider) == ThemeMode.dark
+                  ? Icons.dark_mode_outlined
+                  : Icons.light_mode_outlined
+            ),
+          ),
+        ],
       ),
 
       body: Column(
@@ -54,6 +66,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               hintText: "Search product...",
             ),
           ),
+
           SizedBox(
             height: 30.h,
             child: categoriesAsync.when(
@@ -87,6 +100,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ),
           ),
+          Gap(5.h),
           displayedProductsAsync.when(
             loading: () => const ProductShimmerWidget(),
             error: (error, stackTrace) => const Center(

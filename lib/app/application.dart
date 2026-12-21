@@ -1,4 +1,3 @@
-import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -16,10 +15,6 @@ class MiniShopApp extends ConsumerWidget {
     final themeMode = ref.watch(themeProvider);
     // final fontSize = ref.watch(fontSizeProvider);
     // final currentLocale = ref.watch(languageProvider);
-
-    final currentTheme = themeMode == ThemeMode.dark
-        ? AppTheme.darkTheme
-        : AppTheme.lightTheme;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -39,29 +34,25 @@ class MiniShopApp extends ConsumerWidget {
           minTextAdapt: true,
           splitScreenMode: true,
           builder: (_, child) {
-            return ThemeProvider(
-              initTheme: currentTheme,
-              duration: const Duration(milliseconds: 2500),
-              builder: (context, theme) {
-                return MaterialApp.router(
-                  debugShowCheckedModeBanner: false,
-                  routerConfig: AppRouting.router,
-                  title: AppConstant.appName,
-                  theme: theme,
-                  // builder: (context, child) {
-                  //   final mediaQuery = MediaQuery.of(context);
-                  //   final platformScale = mediaQuery.textScaler.scale(1);
-                  //   return MediaQuery(
-                  //     data: mediaQuery.copyWith(
-                  //       textScaler: TextScaler.linear(
-                  //         platformScale * fontSize.scale,
-                  //       ),
-                  //     ),
-                  //     child: child ?? const SizedBox.shrink(),
-                  //   );
-                  // },
-                );
-              },
+            return MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              routerConfig: AppRouting.router,
+              title: AppConstant.appName,
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: themeMode,
+              // builder: (context, child) {
+              //   final mediaQuery = MediaQuery.of(context);
+              //   final platformScale = mediaQuery.textScaler.scale(1);
+              //   return MediaQuery(
+              //     data: mediaQuery.copyWith(
+              //       textScaler: TextScaler.linear(
+              //         platformScale * fontSize.scale,
+              //       ),
+              //     ),
+              //     child: child ?? const SizedBox.shrink(),
+              //   );
+              // },
             );
           },
         );
