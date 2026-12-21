@@ -6,7 +6,9 @@ import 'package:mini_shop_app/core/component/custom_text/custom_text.dart';
 import 'package:mini_shop_app/core/component/custom_text_form_field/custom_text_form_field_component.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 import 'package:mini_shop_app/config/routes/routes_path.dart';
+import 'package:mini_shop_app/features/category/riverpod/category_list/category_provider.dart';
 import 'package:mini_shop_app/features/home/riverpod/products_provider.dart';
+import 'package:mini_shop_app/features/home/views/widgets/category_list_widget.dart';
 import 'package:mini_shop_app/features/home/views/widgets/product_card_widget.dart';
 import 'package:mini_shop_app/features/home/views/widgets/product_shimmer_widget.dart';
 
@@ -16,6 +18,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final productsAsync = ref.watch(productProvider);
+    final categoriesAsync = ref.watch(categoryProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -32,6 +35,22 @@ class HomeScreen extends ConsumerWidget {
               onTap: () => context.push(RoutesPath.searchScreen),
               prefixIcon: Icon(Icons.search,color: context.colors.textSecondaryColor,),
               hintText: "Search product...",
+            ),
+          ),
+          SizedBox(
+            height: 30.h,
+            child: categoriesAsync.when(
+              loading: () => const SizedBox.shrink(),
+              error: (error, stackTrace) => const SizedBox.shrink(),
+              data: (categories) => ListView.separated(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                scrollDirection: Axis.horizontal,
+                itemCount: categories.length,
+                separatorBuilder: (context, index) => SizedBox(width: 8.w),
+                itemBuilder: (context, index) => CategoryListWidget(
+                  category: categories[index],
+                ),
+              ),
             ),
           ),
           productsAsync.when(

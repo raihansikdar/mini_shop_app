@@ -16,6 +16,7 @@ class SearchRepositoryImpl implements SearchRepository {
         queryParameters: {'q': text},
         enableLog: AppConstant.isEnable,
       );
+
       if (response.isSuccess) {
         final searchJson = response.body as Map<String, dynamic>;
         return SearchModel.fromJson(searchJson);
