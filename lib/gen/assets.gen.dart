@@ -28,6 +28,16 @@ class $AssetsGifGen {
   List<AssetGenImage> get values => [exit];
 }
 
+class $AssetsImagesGen {
+  const $AssetsImagesGen();
+
+  /// File path: assets/images/logo.png
+  AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [logo];
+}
+
 class $AssetsFontsInterGen {
   const $AssetsFontsInterGen();
 
@@ -73,6 +83,7 @@ class $AssetsFontsInterGen {
 abstract final class Assets {
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsGifGen gif = $AssetsGifGen();
+  static const $AssetsImagesGen images = $AssetsImagesGen();
 }
 
 class AssetGenImage {

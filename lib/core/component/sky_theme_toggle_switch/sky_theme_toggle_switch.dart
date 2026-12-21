@@ -13,7 +13,7 @@ class SkyThemeToggleSwitch extends ConsumerWidget {
     return Switch.adaptive(
       value: themeMode == ThemeMode.dark,
       onChanged: (_) => ref.read(themeProvider.notifier).changeTheme(),
-      activeThumbColor: AppColors.noticePrimary,
+      activeThumbColor: AppColors.darkBackground,
     );
   }
 }

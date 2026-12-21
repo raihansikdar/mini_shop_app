@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mini_shop_app/core/component/custom_text/custom_text.dart';
 import 'package:mini_shop_app/features/home/riverpod/products_provider.dart';
 import 'package:mini_shop_app/features/home/views/widgets/product_card_widget.dart';
+import 'package:mini_shop_app/features/home/views/widgets/product_shimmer_widget.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -17,8 +18,9 @@ class HomeScreen extends ConsumerWidget {
         title: const Text('Shop'),
         centerTitle: false,
       ),
+
       body: productsAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const ProductShimmerWidget(),
         error: (error, stackTrace) => const Center(
           child: CustomText(text: 'Could not load products'),
         ),

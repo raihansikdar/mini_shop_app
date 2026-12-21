@@ -37,7 +37,7 @@ class ProductCardWidget extends StatelessWidget {
                 child: CustomContainerComponent(
                   width: double.infinity,
 
-                  backgroundColor: context.colors.cardBorderColor.withValues(alpha: 0.6),
+                  backgroundColor: context.colors.primaryColor.withValues(alpha: 0.08),
                   // borderRadius: BorderRadius.only(topLeft: Radius.circular(12.h),topRight: Radius.circular(12.h)),
                 //  padding: EdgeInsets.all(12.w),
                   child: imageUrl == null || imageUrl.isEmpty
@@ -56,6 +56,7 @@ class ProductCardWidget extends StatelessWidget {
                               top: 5.h,
                               child: CustomContainerComponent(
                                 backgroundColor: context.colors.cardColor,
+                                border: Border.all(color: context.colors.cardBorderColor),
                                 padding: EdgeInsets.symmetric(
                                   horizontal: 4.w,
                                   vertical: 1.h,

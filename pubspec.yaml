@@ -26,6 +26,7 @@ dependencies:
   flutter_gen: ^5.15.1
   animated_theme_switcher: ^2.0.10
   cupertino_icons: ^1.0.8
+  shimmer: ^4.0.0
 
 dev_dependencies:
   flutter_test:
@@ -42,6 +43,7 @@ flutter:
   assets:
     - assets/fonts/inter/
     - assets/gif/
+    - assets/images/
 
   fonts:
     - family: Inter
