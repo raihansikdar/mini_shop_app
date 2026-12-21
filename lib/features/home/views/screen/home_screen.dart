@@ -7,18 +7,35 @@ import 'package:mini_shop_app/core/component/custom_text_form_field/custom_text_
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/features/category/riverpod/category_list/category_provider.dart';
+import 'package:mini_shop_app/features/category/riverpod/category_product/category_product_provider.dart';
+import 'package:mini_shop_app/features/home/model/products_model.dart' as home;
 import 'package:mini_shop_app/features/home/riverpod/products_provider.dart';
 import 'package:mini_shop_app/features/home/views/widgets/category_list_widget.dart';
 import 'package:mini_shop_app/features/home/views/widgets/product_card_widget.dart';
 import 'package:mini_shop_app/features/home/views/widgets/product_shimmer_widget.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  String? _selectedCategorySlug;
+
+  @override
+  Widget build(BuildContext context) {
     final productsAsync = ref.watch(productProvider);
     final categoriesAsync = ref.watch(categoryProvider);
+    final categoryProductsAsync = _selectedCategorySlug == null
+        ? null
+        : ref.watch(categoryProductProvider).whenData(
+            (categoryProductModel) => (categoryProductModel.products ?? [])
+                .map((product) => home.Products.fromJson(product.toJson()))
+                .toList(),
+          );
+    final displayedProductsAsync = categoryProductsAsync ?? productsAsync;
 
     return Scaffold(
       appBar: AppBar(
@@ -49,14 +66,28 @@ class HomeScreen extends ConsumerWidget {
                 separatorBuilder: (context, index) => SizedBox(width: 8.w),
                 itemBuilder: (context, index) {
                   if (index == 0) {
-                    return const CategoryListWidget(name: 'All');
+                    return CategoryListWidget(
+                      name: 'All',
+                      isSelected: _selectedCategorySlug == null,
+                      onTap: () => setState(() => _selectedCategorySlug = null),
+                    );
                   }
-                  return CategoryListWidget(category: categories[index - 1]);
+                  final category = categories[index - 1];
+                  return CategoryListWidget(
+                    category: category,
+                    isSelected: _selectedCategorySlug == category.slug,
+                    onTap: () {
+                      setState(() => _selectedCategorySlug = category.slug);
+                      ref.read(categoryProductProvider.notifier).getCategoryProducts(
+                            slug: category.slug ?? '',
+                          );
+                    },
+                  );
                 },
               ),
             ),
           ),
-          productsAsync.when(
+          displayedProductsAsync.when(
             loading: () => const ProductShimmerWidget(),
             error: (error, stackTrace) => const Center(
               child: CustomText(text: 'Could not load products'),
