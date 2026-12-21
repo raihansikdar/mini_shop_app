@@ -1,46 +1,3 @@
-// import 'package:flutter/material.dart';
-// import 'package:go_router/go_router.dart';
-// import 'package:mini_shop_app/config/routes/routes_path.dart';
-// import 'package:mini_shop_app/features/home/views/screen/home_screen.dart';
-//
-// class AppRouting {
-//   AppRouting._();
-//
-//   static final GlobalKey<NavigatorState> navigatorKey =
-//       GlobalKey<NavigatorState>();
-//
-//   static final GoRouter router = GoRouter(
-//     navigatorKey: navigatorKey,
-//     initialLocation: RoutesPath.homeScreen,
-//     debugLogDiagnostics: true,
-//     routes: [
-//       GoRoute(
-//         path: RoutesPath.homeScreen,
-//         pageBuilder: (context, state) =>
-//             _buildPage(context, state, const HomeScreen()),
-//       ),
-//     ],
-//   );
-//
-//   static CustomTransitionPage _buildPage(
-//     BuildContext context,
-//     GoRouterState state,
-//     Widget child,
-//   ) {
-//     return CustomTransitionPage(
-//       key: state.pageKey,
-//       child: child,
-//       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-//         return FadeTransition(opacity: animation, child: child);
-//       },
-//       transitionDuration: const Duration(milliseconds: 150),
-//     );
-//   }
-//
-// }
-
-
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -48,7 +5,6 @@ import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/features/home/views/screen/home_screen.dart';
 import 'package:mini_shop_app/features/product_details/views/screen/product_details_screen.dart';
 
-// Animation Types
 enum PageTransition {
   fade,
   rightToLeft,
@@ -69,7 +25,6 @@ class AppRouting {
     debugLogDiagnostics: true,
 
     routes: [
-      // Home Screen
       GoRoute(
         path: RoutesPath.homeScreen,
         pageBuilder: (context, state) => _buildPage(
@@ -80,15 +35,23 @@ class AppRouting {
         ),
       ),
 
-      // Product Details Screen
       GoRoute(
         path: RoutesPath.productDetailsScreen,
         pageBuilder: (context, state) {
-          final int id = state.extra as int;
+          final extra = state.extra;
+          final int id = extra is Map ? extra['id'] as int : extra as int;
+          final String? thumbnail = extra is Map ? extra['thumbnail'] as String? : null;
+          final images = extra is Map && extra['images'] is List
+              ? (extra['images'] as List).whereType<String>().toList()
+              : <String>[];
           return _buildPage(
           context,
           state,
-           ProductDetailsScreen(productId: id,),
+           ProductDetailsScreen(
+             productId: id,
+             initialThumbnail: thumbnail,
+             initialImages: images,
+           ),
           transition: PageTransition.rightToLeft,
         );
        }
@@ -96,7 +59,6 @@ class AppRouting {
     ],
   );
 
-  // Reusable Page Transition
   static CustomTransitionPage _buildPage(
       BuildContext context,
       GoRouterState state,
@@ -107,8 +69,8 @@ class AppRouting {
       key: state.pageKey,
       child: child,
 
-      transitionDuration: const Duration(milliseconds: 300),
-      reverseTransitionDuration: const Duration(milliseconds: 300),
+      transitionDuration: const Duration(milliseconds: 600),
+      reverseTransitionDuration: const Duration(milliseconds: 600),
 
       transitionsBuilder: (
           context,

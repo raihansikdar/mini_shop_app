@@ -26,9 +26,12 @@ class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGa
 
   @override
   Widget build(BuildContext context) {
-    final images = widget.images.where((image) => image.isNotEmpty).toList();
-    if (images.isEmpty && (widget.thumbnail?.isNotEmpty ?? false)) {
+    final images = <String>[];
+    if (widget.thumbnail?.isNotEmpty ?? false) {
       images.add(widget.thumbnail!);
+    }
+    for (final image in widget.images) {
+      if (image.isNotEmpty && !images.contains(image)) images.add(image);
     }
 
     if (images.isEmpty) {
@@ -60,7 +63,8 @@ class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGa
               width: double.infinity,
               color: context.colors.primaryColor.withValues(alpha: 0.08),
               alignment: Alignment.center,
-              child: Hero(
+              child: index == 0
+                  ? Hero(
                 tag: 'product-${widget.id}',
                 child: CachedNetworkImageComponent(
                   imageUrl: images[index],
@@ -68,8 +72,17 @@ class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGa
                   height: 260.h,
                   fit: BoxFit.contain,
                   aspectRatio: 1,
+                      showLoadingIndicator: false,
                 ),
-              ),
+              )
+                  : CachedNetworkImageComponent(
+                      imageUrl: images[index],
+                      width: double.infinity,
+                      height: 260.h,
+                      fit: BoxFit.contain,
+                      aspectRatio: 1,
+                      showLoadingIndicator: false,
+                    ),
             ),
           ),
           if (images.length > 1)

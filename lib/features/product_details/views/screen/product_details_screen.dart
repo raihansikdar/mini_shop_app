@@ -2,14 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mini_shop_app/core/component/custom_container/custom_container_component.dart';
+import 'package:mini_shop_app/features/product_details/views/widgets/product_details_content_shimmer_widget.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 import 'package:mini_shop_app/features/product_details/riverpod/product_details_provider.dart';
 import 'package:mini_shop_app/features/product_details/views/widgets/product_details_content_widget.dart';
+import 'package:mini_shop_app/features/product_details/views/widgets/product_details_image_gallery_widget.dart';
 
 class ProductDetailsScreen extends ConsumerStatefulWidget {
-  const ProductDetailsScreen({super.key, required this.productId});
+  const ProductDetailsScreen({
+    super.key,
+    required this.productId,
+    this.initialThumbnail,
+    this.initialImages = const [],
+  });
 
   final int productId;
+  final String? initialThumbnail;
+  final List<String> initialImages;
 
   @override
   ConsumerState<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
@@ -67,8 +76,23 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               ],
             ),
           ),
+
           productDetailsAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ProductDetailsImageGalleryWidget(
+                      images: widget.initialImages,
+                      thumbnail: widget.initialThumbnail,
+                      id: widget.productId,
+                    ),
+                    const ProductDetailsContentShimmerWidget(),
+                  ],
+                ),
+              ),
+            ),
             error: (error, stackTrace) => Center(
               child: Padding(
                 padding: EdgeInsets.all(24.w),
@@ -87,7 +111,13 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                 ),
               ),
             ),
-            data: (product) => ProductDetailsContentWidget(product: product),
+            data: (product) => Expanded(
+              child: ProductDetailsContentWidget(
+                product: product,
+                initialThumbnail: widget.initialThumbnail,
+                initialImages: widget.initialImages,
+              ),
+            ),
           ),
         ],
       ),

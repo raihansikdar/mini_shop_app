@@ -14,6 +14,7 @@ class CachedNetworkImageComponent extends StatelessWidget {
     this.height,
     this.fit = BoxFit.cover,
     this.borderRadius,
+    this.showLoadingIndicator = true,
   });
 
   final String imageUrl;
@@ -22,6 +23,7 @@ class CachedNetworkImageComponent extends StatelessWidget {
   final double? height;
   final BoxFit fit;
   final BorderRadius? borderRadius;
+  final bool showLoadingIndicator;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,7 @@ class CachedNetworkImageComponent extends StatelessWidget {
             backgroundColor: context.colors.tabBackGroundColor,
             alignment: Alignment.center,
           //  child: CustomLoaderComponent(size: 28.w),
-            child: CircularProgressIndicator(),
+            child: showLoadingIndicator ? CircularProgressIndicator() : null,
           ),
           errorWidget: (context, url, error) => AspectRatio(
             aspectRatio: aspectRatio ?? 16/9,

@@ -34,7 +34,14 @@ class ProductCardWidget extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: (){
-              context.push(RoutesPath.productDetailsScreen,extra: product.id);
+              context.push(
+                RoutesPath.productDetailsScreen,
+                extra: {
+                  'id': product.id,
+                  'thumbnail': product.thumbnail,
+                  'images': product.images ?? <String>[],
+                },
+              );
             },
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

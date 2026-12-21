@@ -8,9 +8,16 @@ import 'package:mini_shop_app/features/product_details/model/product_details_mod
 import 'package:mini_shop_app/features/product_details/views/widgets/product_details_image_gallery_widget.dart';
 
 class ProductDetailsContentWidget extends StatelessWidget {
-  const ProductDetailsContentWidget({super.key, required this.product});
+  const ProductDetailsContentWidget({
+    super.key,
+    required this.product,
+    this.initialThumbnail,
+    this.initialImages = const [],
+  });
 
   final ProductDetailsModel product;
+  final String? initialThumbnail;
+  final List<String> initialImages;
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +33,8 @@ class ProductDetailsContentWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ProductDetailsImageGalleryWidget(
-            images: product.images ?? [],
-            thumbnail: product.thumbnail,
+            images: initialImages,
+            thumbnail: initialThumbnail,
             id: product.id,
           ),
           Padding(
