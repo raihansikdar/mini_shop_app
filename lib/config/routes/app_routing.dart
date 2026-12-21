@@ -5,6 +5,8 @@ import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/features/home/views/screen/home_screen.dart';
 import 'package:mini_shop_app/features/product_details/views/screen/product_details_screen.dart';
 import 'package:mini_shop_app/features/cart/views/cart_screen.dart';
+import 'package:mini_shop_app/features/cart/views/checkout_screen.dart';
+import 'package:mini_shop_app/features/cart/views/order_success_screen.dart';
 
 enum PageTransition {
   fade,
@@ -64,6 +66,24 @@ class AppRouting {
           state,
           const CartScreen(),
           transition: PageTransition.rightToLeft,
+        ),
+      ),
+      GoRoute(
+        path: RoutesPath.checkoutScreen,
+        pageBuilder: (context, state) => _buildPage(
+          context,
+          state,
+          const CheckoutScreen(),
+          transition: PageTransition.rightToLeft,
+        ),
+      ),
+      GoRoute(
+        path: RoutesPath.orderSuccessScreen,
+        pageBuilder: (context, state) => _buildPage(
+          context,
+          state,
+          const OrderSuccessScreen(),
+          transition: PageTransition.fade,
         ),
       ),
     ],

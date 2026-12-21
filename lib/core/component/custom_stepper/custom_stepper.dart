@@ -30,6 +30,7 @@ class _CustomStepperState extends State<CustomStepper> {
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50)),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           InkWell(

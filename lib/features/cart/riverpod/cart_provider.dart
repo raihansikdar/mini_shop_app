@@ -1,4 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:mini_shop_app/features/cart/model/cart_item.dart';
 import 'package:mini_shop_app/features/product_details/model/product_details_model.dart';
@@ -39,4 +38,6 @@ class CartNotifier extends StateNotifier<List<CartItem>> {
   void remove(int productId) {
     state = state.where((item) => item.product.id != productId).toList();
   }
+
+  void clear() => state = const [];
 }
