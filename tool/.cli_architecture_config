@@ -1,0 +1,4 @@
+pathType=2
+customPath=features
+stateManagement=riverpod
+architecture=mvvm

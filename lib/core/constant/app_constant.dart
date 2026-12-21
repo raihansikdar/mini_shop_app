@@ -3,5 +3,7 @@ class AppConstant {
 
   static String defaultLanguage = 'en';
   static String appName = 'Mini Shop';
+
+  static const bool isEnable = true;
 }
 

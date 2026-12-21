@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mini_shop_app/config/routes/routes_path.dart';
+import 'package:mini_shop_app/features/home/views/screen/home_screen.dart';
 
 class AppRouting {
   AppRouting._();
@@ -10,14 +11,14 @@ class AppRouting {
 
   static final GoRouter router = GoRouter(
     navigatorKey: navigatorKey,
-    initialLocation: RoutesPath.noticeBoardScreen,
+    initialLocation: RoutesPath.homeScreen,
     debugLogDiagnostics: true,
     routes: [
-      // GoRoute(
-      //   path: RoutesPath.noticeBoardScreen,
-      //   pageBuilder: (context, state) =>
-      //       _buildPage(context, state, const NoticeBoardScreen()),
-      // ),
+      GoRoute(
+        path: RoutesPath.homeScreen,
+        pageBuilder: (context, state) =>
+            _buildPage(context, state, const HomeScreen()),
+      ),
     ],
   );
 

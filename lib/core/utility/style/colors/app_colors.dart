@@ -4,7 +4,7 @@ class AppColors {
   AppColors._();
 
   // Brand colors
-  // static const Color primary = Color(0xFF006a4e);
+  //static const Color primary = Color(0xFF006a4e);
   static const Color primary = Color(0xFFF44336);
   static const Color green = Color(0xFF3CB64A);
   static const Color red = Color(0xFFC42626);
@@ -14,20 +14,12 @@ class AppColors {
   static const Color reportIssueButtonColor = Color(0xFFFFD587);
   static const Color downloadButtonColor = Color(0xFF4C3DEE);
 
-  // Notice board palette from the assessment brief
-  static const Color noticePrimary = Color(0xFF0891B2);
-  static const Color noticeSurface = Color(0xFFE6F6FA);
-  static const Color lightEmptyStateSurfaceColor = noticeSurface;
-  static const Color darkEmptyStateSurfaceColor = Color(0xFF20383E);
-  static const Color noticeText = Color(0xFF0F2530);
-  static const Color noticeError = Color(0xFFE5484D);
-  static const Color noticeSnackBarBackground = Color(0xFF202838);
-  static const Color noticeSnackBarAction = Color(0xFFFFB547);
 
   // Light theme colors
   static const Color lightBackground = Color(0xFFFFFFFF);
+  static const Color lightEmptyStateSurfaceColor = Color(0xFFF8F9FA);
   //static const Color lightBackground = Color(0xFFF7F8FA);
-  static const Color lightTextPrimaryColor = noticeText;
+  static const Color lightTextPrimaryColor = Color(0xFF1F2937);
   static const Color lightTextSecondaryColor = Color(0xFF9da5a3);
   static const Color lightButtonBackgroundColor = primary;
   static const Color lightButtonBorderColor = Color(0xFF00563F);
@@ -43,7 +35,8 @@ class AppColors {
 
   // Dark theme colors
   static const Color darkBackground = Color(0xFF121516);
-  static const Color darkTextPrimary = noticeSurface;
+  static const Color darkEmptyStateSurfaceColor = Color(0xFF1A1C1E);
+  static const Color darkTextPrimary = Color(0xFFF3F4F6);
   static const Color darkTextSecondary = Color(0xFFB3B3B3);
   static const Color darkButtonBackgroundColor = primary;
   static const Color darkButtonBorderColor = Color(0xFF008966);
