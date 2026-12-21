@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:mini_shop_app/core/component/cached_network_image/cached_network_image_component.dart';
+import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
+
+class ProductDetailsImageGalleryWidget extends StatefulWidget {
+  const ProductDetailsImageGalleryWidget({
+    super.key,
+    required this.images,
+    this.thumbnail,
+  });
+
+  final List<String> images;
+  final String? thumbnail;
+
+  @override
+  State<ProductDetailsImageGalleryWidget> createState() => _ProductDetailsImageGalleryWidgetState();
+}
+
+class _ProductDetailsImageGalleryWidgetState extends State<ProductDetailsImageGalleryWidget> {
+  final CarouselSliderController _carouselController = CarouselSliderController();
+  int _currentImageIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final images = widget.images.where((image) => image.isNotEmpty).toList();
+    if (images.isEmpty && (widget.thumbnail?.isNotEmpty ?? false)) {
+      images.add(widget.thumbnail!);
+    }
+
+    if (images.isEmpty) {
+      return Container(
+        height: 320.h,
+        width: double.infinity,
+        color: context.colors.tabBackGroundColor,
+        alignment: Alignment.center,
+        child: Icon(Icons.image_outlined,
+            size: 56.w, color: context.colors.textSecondaryColor),
+      );
+    }
+
+    return SizedBox(
+      height: 320.h,
+      child: Stack(
+        alignment: Alignment.bottomCenter,
+        children: [
+          CarouselSlider.builder(
+            carouselController: _carouselController,
+            itemCount: images.length,
+            options: CarouselOptions(
+              height: 320.h,
+              viewportFraction: 1,
+              enableInfiniteScroll: images.length > 1,
+              onPageChanged: (index, reason) => setState(() => _currentImageIndex = index),
+            ),
+            itemBuilder: (context, index, realIndex) => Container(
+              width: double.infinity,
+              color: context.colors.tabBackGroundColor,
+              alignment: Alignment.center,
+              child: CachedNetworkImageComponent(
+                imageUrl: images[index],
+                width: double.infinity,
+                height: 320.h,
+                fit: BoxFit.contain,
+                aspectRatio: 1,
+              ),
+            ),
+          ),
+          if (images.length > 1)
+            Padding(
+              padding: EdgeInsets.only(bottom: 14.h),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  images.length,
+                  (index) => AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    margin: EdgeInsets.symmetric(horizontal: 3.w),
+                    width: _currentImageIndex == index ? 18.w : 7.w,
+                    height: 7.h,
+                    decoration: BoxDecoration(
+                      color: _currentImageIndex == index
+                          ? context.colors.primaryColor
+                          : context.colors.textSecondaryColor
+                              .withValues(alpha: 0.4),
+                      borderRadius: BorderRadius.circular(99.r),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

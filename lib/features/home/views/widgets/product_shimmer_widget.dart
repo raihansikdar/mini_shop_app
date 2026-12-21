@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mini_shop_app/core/component/custom_container/custom_container_component.dart';
 import 'package:mini_shop_app/core/component/custom_shimmer/custom_shimmer_component.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
-import 'package:shimmer/shimmer.dart';
 
 class ProductShimmerWidget extends StatelessWidget {
   const ProductShimmerWidget({super.key});

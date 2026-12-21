@@ -27,6 +27,7 @@ dependencies:
   animated_theme_switcher: ^2.0.10
   cupertino_icons: ^1.0.8
   shimmer: ^4.0.0
+  carousel_slider: ^5.1.2
 
 dev_dependencies:
   flutter_test:

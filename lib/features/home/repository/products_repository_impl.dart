@@ -13,9 +13,13 @@ class ProductsRepositoryImpl implements ProductsRepository {
     try{
       final response = await NetworkCaller.get(url: ApiEndPoint.productsUrl,enableLog: AppConstant.isEnable);
       if(response.isSuccess){
-        final productJson = response.body['products'];
+        final List<dynamic> productJson = response.body['products'];
 
-        return productJson.map((json) => ProductsModel.fromJson(json)).toList();
+        final List<Products> products = productJson
+            .map<Products>((json) => Products.fromJson(json))
+            .toList();
+
+        return products;
 
       }else{
         throw AppException(response.errorMessage ?? "Failed to  fetch product data");
