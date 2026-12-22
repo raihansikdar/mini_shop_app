@@ -19,6 +19,7 @@ void main() async {
   }
 
   await LocalStorage.getThemeMode();
+  await LocalStorage.getCartItems();
 
 
   SystemChrome.setSystemUIOverlayStyle(
