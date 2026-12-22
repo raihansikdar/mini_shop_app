@@ -31,11 +31,14 @@ class $AssetsGifGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/chair_1.webp
+  AssetGenImage get chair1 => const AssetGenImage('assets/images/chair_1.webp');
+
   /// File path: assets/images/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [logo];
+  List<AssetGenImage> get values => [chair1, logo];
 }
 
 class $AssetsFontsInterGen {
