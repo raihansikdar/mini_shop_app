@@ -7,6 +7,8 @@ import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/core/component/custom_container/custom_container_component.dart';
 import 'package:mini_shop_app/core/component/custom_button/custom_button_component.dart';
 import 'package:mini_shop_app/core/component/custom_stepper/custom_stepper.dart';
+import 'package:mini_shop_app/core/exception/no_internet_exception.dart';
+import 'package:mini_shop_app/core/services/internet_service/offline_screen.dart';
 import 'package:mini_shop_app/features/product_details/views/widgets/product_details_content_shimmer_widget.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 import 'package:mini_shop_app/features/product_details/riverpod/product_details_provider.dart';
@@ -45,6 +47,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
   Widget build(BuildContext context) {
     final productDetailsAsync = ref.watch(productDetailsProvider);
     final cartItemCount = ref.watch(cartProvider).fold<int>(0, (sum, item) => sum + item.quantity);
+
 
     final product = productDetailsAsync.asData?.value;
     final unitPrice = product == null
@@ -193,8 +196,21 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                 ),
               ),
             ),
-            error: (error, stackTrace) => Center(
-              child: Padding(
+            error: (error, stackTrace) {
+              if (error is NoInternetException) {
+                return Expanded(
+                  child: OfflineScreen(
+                    onPressed: () {
+                      ref
+                          .read(productDetailsProvider.notifier)
+                          .getProductDetails(id: widget.productId);
+                    },
+                  ),
+                );
+              }
+
+              return Center(
+                child: Padding(
                 padding: EdgeInsets.all(24.w),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -209,8 +225,9 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                     ),
                   ],
                 ),
-              ),
-            ),
+                ),
+              );
+            },
             data: (product) => Expanded(
               child: ProductDetailsContentWidget(
                 product: product,

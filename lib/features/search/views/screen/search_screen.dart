@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mini_shop_app/core/component/custom_text_form_field/custom_text_form_field_component.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
+import 'package:mini_shop_app/core/exception/no_internet_exception.dart';
+import 'package:mini_shop_app/core/services/internet_service/offline_screen.dart';
 import 'package:mini_shop_app/features/home/riverpod/products_provider.dart';
 import 'package:mini_shop_app/features/search/model/search_model.dart' as search;
 import 'package:mini_shop_app/features/search/riverpod/search_provider.dart';
@@ -43,6 +45,25 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     final searchState = ref.watch(searchProvider);
     final productsState = ref.watch(productProvider);
+    final isShowingDefaultProducts = _searchController.text.trim().isEmpty;
+    final requestError = isShowingDefaultProducts ? productsState.error : searchState.error;
+
+    if (requestError is NoInternetException) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Search products')),
+        body: OfflineScreen(
+          onPressed: () {
+            if (isShowingDefaultProducts) {
+              ref.read(productProvider.notifier).getProductsList();
+            } else {
+              ref.read(searchProvider.notifier).searchProducts(
+                    text: _searchController.text.trim(),
+                  );
+            }
+          },
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Search products')),
@@ -61,7 +82,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
           ),
           Expanded(
-            child: _searchController.text.trim().isEmpty
+            child: isShowingDefaultProducts
                 ? productsState.when(
                     loading: () => const SearchProductShimmerWidget(),
                     error: (error, stackTrace) => const Center(

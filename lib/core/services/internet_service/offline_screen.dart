@@ -7,11 +7,11 @@ class OfflineScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               //Assets.images.noInternetConnection.image(),
@@ -46,7 +46,7 @@ class OfflineScreen extends StatelessWidget {
                     // },
                   onPressed: onPressed,
                     style: TextButton.styleFrom(
-                      backgroundColor: Colors.grey.withValues(alpha: 0.15),
+                      backgroundColor: Colors.red,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
@@ -57,7 +57,7 @@ class OfflineScreen extends StatelessWidget {
                     Text(
                      "Refresh",
                       style: TextStyle(
-                        color: Colors.grey,
+                        color: Colors.white,
                         fontSize: 16,
                       ),
 
@@ -66,7 +66,6 @@ class OfflineScreen extends StatelessWidget {
                 ),
               ),
             ],
-          ),
         ),
       ),
     );

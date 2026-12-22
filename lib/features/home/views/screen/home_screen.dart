@@ -6,6 +6,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mini_shop_app/core/component/custom_text/custom_text.dart';
 import 'package:mini_shop_app/core/component/custom_text_form_field/custom_text_form_field_component.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
+import 'package:mini_shop_app/core/exception/no_internet_exception.dart';
+import 'package:mini_shop_app/core/services/internet_service/offline_screen.dart';
 import 'package:mini_shop_app/core/utility/common_riverpod/theme/theme_provider.dart';
 import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/features/category/riverpod/category_list/category_provider.dart';
@@ -38,6 +40,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 .toList(),
           );
     final displayedProductsAsync = categoryProductsAsync ?? productsAsync;
+
+    final offlineError = [
+      categoriesAsync.error,
+      displayedProductsAsync.error,
+    ].whereType<Object>().whereType<NoInternetException>().firstOrNull;
+
+    if (offlineError != null) {
+      return Scaffold(
+        body: OfflineScreen(
+          onPressed: () {
+            ref.read(categoryProvider.notifier).getCategoriesList();
+            if (_selectedCategorySlug == null) {
+              ref.read(productProvider.notifier).getProductsList();
+            } else {
+              ref.read(categoryProductProvider.notifier).getCategoryProducts(
+                    slug: _selectedCategorySlug!,
+                  );
+            }
+          },
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
