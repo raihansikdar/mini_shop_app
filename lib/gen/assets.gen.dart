@@ -31,6 +31,9 @@ class $AssetsGifGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/chair.png
+  AssetGenImage get chair => const AssetGenImage('assets/images/chair.png');
+
   /// File path: assets/images/chair_1.webp
   AssetGenImage get chair1 => const AssetGenImage('assets/images/chair_1.webp');
 
@@ -38,7 +41,7 @@ class $AssetsImagesGen {
   AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [chair1, logo];
+  List<AssetGenImage> get values => [chair, chair1, logo];
 }
 
 class $AssetsFontsInterGen {

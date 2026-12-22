@@ -17,6 +17,7 @@ import 'package:mini_shop_app/features/home/riverpod/products_provider.dart';
 import 'package:mini_shop_app/features/home/views/widgets/category_list_widget.dart';
 import 'package:mini_shop_app/features/home/views/widgets/product_card_widget.dart';
 import 'package:mini_shop_app/features/home/views/widgets/product_shimmer_widget.dart';
+import 'package:mini_shop_app/gen/assets.gen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -107,49 +108,67 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
       body: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12.w,vertical: 8.h),
-            child: CustomTextFormFieldComponent(
-              readOnly: true,
-              onTap: () => context.push(RoutesPath.searchScreen),
-              prefixIcon: Icon(Icons.search,color: context.colors.textSecondaryColor,),
-              hintText: "Search product...",
-            ),
+
+          Stack(
+            children: [
+              Image.asset(Assets.images.chair1.path,height: 280,width: double.infinity,),
+              Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12.w,vertical: 8.h),
+                    child: CustomTextFormFieldComponent(
+                      readOnly: true,
+                      onTap: () => context.push(RoutesPath.searchScreen),
+                      prefixIcon: Icon(Icons.search,color: context.colors.textSecondaryColor,),
+                      hintText: "Search product...",
+                    ),
+                  ),
+
+                  Padding(
+                    padding:  EdgeInsets.symmetric(horizontal: 12.w),
+                    child: SizedBox(
+                      height: 30.h,
+                      child: categoriesAsync.when(
+                        loading: () => const SizedBox.shrink(),
+                        error: (error, stackTrace) => const SizedBox.shrink(),
+                        data: (categories) => ListView.separated(
+                          padding: EdgeInsets.symmetric(horizontal: 0.w),
+                          scrollDirection: Axis.horizontal,
+                          itemCount: categories.length + 1,
+                          separatorBuilder: (context, index) => SizedBox(width: 8.w),
+                          itemBuilder: (context, index) {
+                            if (index == 0) {
+                              return CategoryListWidget(
+                                name: 'All',
+                                isSelected: _selectedCategorySlug == null,
+                                onTap: () => setState(() => _selectedCategorySlug = null),
+                              );
+                            }
+                            final category = categories[index - 1];
+                            return CategoryListWidget(
+                              category: category,
+                              isSelected: _selectedCategorySlug == category.slug,
+                              onTap: () {
+                                setState(() => _selectedCategorySlug = category.slug);
+                                ref.read(categoryProductProvider.notifier).getCategoryProducts(
+                                  slug: category.slug ?? '',
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ))
+            ],
           ),
 
-          SizedBox(
-            height: 30.h,
-            child: categoriesAsync.when(
-              loading: () => const SizedBox.shrink(),
-              error: (error, stackTrace) => const SizedBox.shrink(),
-              data: (categories) => ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                scrollDirection: Axis.horizontal,
-                itemCount: categories.length + 1,
-                separatorBuilder: (context, index) => SizedBox(width: 8.w),
-                itemBuilder: (context, index) {
-                  if (index == 0) {
-                    return CategoryListWidget(
-                      name: 'All',
-                      isSelected: _selectedCategorySlug == null,
-                      onTap: () => setState(() => _selectedCategorySlug = null),
-                    );
-                  }
-                  final category = categories[index - 1];
-                  return CategoryListWidget(
-                    category: category,
-                    isSelected: _selectedCategorySlug == category.slug,
-                    onTap: () {
-                      setState(() => _selectedCategorySlug = category.slug);
-                      ref.read(categoryProductProvider.notifier).getCategoryProducts(
-                            slug: category.slug ?? '',
-                          );
-                    },
-                  );
-                },
-              ),
-            ),
-          ),
           Gap(5.h),
           if (displayedProductsAsync.isLoading && displayedProducts.isEmpty)
             const Expanded(child: ProductShimmerWidget())
