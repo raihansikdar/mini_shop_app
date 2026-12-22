@@ -163,27 +163,89 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             )
           else
             Expanded(
-              child: GridView.builder(
-                controller: _selectedCategorySlug == null ? _productsScrollController : null,
-                padding: EdgeInsets.fromLTRB(
-                  16.w,
-                  16.h,
-                  16.w,
-                  16.h + MediaQuery.paddingOf(context).bottom,
-                ),
-                itemCount: displayedProducts.length +
-                    (_selectedCategorySlug == null && ref.read(productProvider.notifier).isLoadingMore ? 2 : 0),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 14.w,
-                  mainAxisSpacing: 14.h,
-                  childAspectRatio: 0.68,
-                ),
-                itemBuilder: (context, index) {
-                  if (index >= displayedProducts.length) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
-                  return ProductCardWidget(product: displayedProducts[index]);
+              child: Builder(
+                builder: (context) {
+                  final isAllProducts = _selectedCategorySlug == null;
+                  final productsNotifier = ref.read(productProvider.notifier);
+                  final showLoadingFooter = isAllProducts && productsNotifier.isLoadingMore;
+                  final showEndFooter = isAllProducts &&
+                      !productsNotifier.isLoadingMore &&
+                      !productsNotifier.hasMore;
+
+                  return CustomScrollView(
+                    controller: isAllProducts ? _productsScrollController : null,
+                    slivers: [
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 0),
+                        sliver: SliverGrid(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) => ProductCardWidget(
+                              product: displayedProducts[index],
+                            ),
+                            childCount: displayedProducts.length,
+                          ),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 14.w,
+                            mainAxisSpacing: 14.h,
+                            childAspectRatio: 0.68,
+                          ),
+                        ),
+                      ),
+                      if (showLoadingFooter)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 20.h),
+                            child: const Center(child: CircularProgressIndicator()),
+                          ),
+                        ),
+                      if (showEndFooter)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 20.h),
+                            child: Center(
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16.w,
+                                  vertical: 10.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: context.colors.cardColor,
+                                  borderRadius: BorderRadius.circular(24.r),
+                                  border: Border.all(
+                                    color: context.colors.cardBorderColor,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.check_circle_outline_rounded,
+                                      size: 18.sp,
+                                      color: context.colors.textSecondaryColor,
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    Text(
+                                      'You’ve seen all products',
+                                      style: TextStyle(
+                                        color: context.colors.textSecondaryColor,
+                                        fontSize: 13.sp,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          height: 16.h + MediaQuery.paddingOf(context).bottom,
+                        ),
+                      ),
+                    ],
+                  );
                 },
               ),
             ),

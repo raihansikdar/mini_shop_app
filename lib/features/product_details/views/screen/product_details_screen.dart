@@ -136,6 +136,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               children: [
                 CustomContainerComponent(
                   backgroundColor: context.colors.cardColor,
+                  border: Border.all(color: context.colors.cardBorderColor),
                   borderRadius: BorderRadius.circular(999.r),
                   onTap: (){
                     Navigator.pop(context);
@@ -156,6 +157,7 @@ class _ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                     children: [
                       CustomContainerComponent(
                         backgroundColor: context.colors.cardColor,
+                        border: Border.all(color: context.colors.cardBorderColor),
                         borderRadius: BorderRadius.circular(999.r),
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),

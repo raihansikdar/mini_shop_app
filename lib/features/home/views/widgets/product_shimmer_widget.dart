@@ -9,8 +9,7 @@ class ProductShimmerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GridView.builder(
+    return GridView.builder(
           padding: EdgeInsets.all(16.w),
           itemCount: 6,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -52,7 +51,6 @@ class ProductShimmerWidget extends StatelessWidget {
               ),
             );
           },
-      ),
     );
   }
 }

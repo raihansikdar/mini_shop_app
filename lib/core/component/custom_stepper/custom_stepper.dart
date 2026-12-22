@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 import 'package:mini_shop_app/core/utility/style/colors/app_colors.dart';
 
 @immutable
@@ -60,7 +61,7 @@ class _CustomStepperState extends State<CustomStepper> {
             child: Text(
               '${widget.value}',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: Colors.black,
+                color: context.colors.textPrimaryColor,
               ),
               textAlign: TextAlign.center,
             ),

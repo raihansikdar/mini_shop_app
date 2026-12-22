@@ -93,7 +93,7 @@ class CheckoutScreen extends ConsumerWidget {
               top: false,
               child: SizedBox(
                 width: double.infinity,
-                height: 52.h,
+                height: 40.h,
                 child: ElevatedButton.icon(
                   onPressed: items.isEmpty
                       ? null

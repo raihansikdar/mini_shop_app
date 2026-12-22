@@ -159,7 +159,7 @@ class CartScreen extends ConsumerWidget {
                     padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 16.h),
                     child: SizedBox(
                       width: double.infinity,
-                      height: 52.h,
+                      height: 40.h,
                       child: ElevatedButton(
                         onPressed: () => context.push(RoutesPath.checkoutScreen),
                         style: ElevatedButton.styleFrom(

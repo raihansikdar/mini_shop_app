@@ -50,8 +50,7 @@ class ProductDetailsContentWidget extends StatelessWidget {
                         horizontal: 10.w,
                         vertical: 4.h,
                       ),
-                      backgroundColor: context.colors.tabBackGroundColor,
-                      borderRadius: BorderRadius.circular(30.r),
+                      backgroundColor: context.colors.cardBorderColor,                      borderRadius: BorderRadius.circular(30.r),
                       child: CustomText(
                         text: brand,
                         color: context.colors.textSecondaryColor,
@@ -65,7 +64,7 @@ class ProductDetailsContentWidget extends StatelessWidget {
                         horizontal: 10.w,
                         vertical: 4.h,
                       ),
-                      backgroundColor: const Color(0xFFFFF3DA),
+                      backgroundColor: context.colors.cardBorderColor,
                       borderRadius: BorderRadius.circular(30.r),
                       child: Row(
                         children: [

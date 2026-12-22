@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mini_shop_app/config/routes/routes_path.dart';
+import 'package:mini_shop_app/core/component/custom_button/custom_button_component.dart';
 import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 
 class OrderSuccessScreen extends StatelessWidget {
@@ -48,10 +49,10 @@ class OrderSuccessScreen extends StatelessWidget {
                 SizedBox(height: 28.h),
                 SizedBox(
                   width: double.infinity,
-                  height: 50.h,
-                  child: ElevatedButton(
-                    onPressed: () => context.go(RoutesPath.homeScreen),
-                    child: const Text('Continue shopping'),
+                  height: 35.h,
+                  child: CustomButtonComponent(
+                    onTap: () => context.go(RoutesPath.homeScreen),
+                     text: 'Continue shopping',
                   ),
                 ),
               ],
