@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mini_shop_app/core/helper/extension/theme_extension.dart';
 
 class OfflineScreen extends StatelessWidget {
   const OfflineScreen({super.key, required this.onPressed});
@@ -23,7 +24,7 @@ class OfflineScreen extends StatelessWidget {
               Text( "No Internet Connection",
                 style: TextStyle(
                   fontSize: 18,
-                  color: Colors.black,
+                  color: context.colors.textPrimaryColor,
                 ),
 
               ),
