@@ -70,6 +70,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ? ref.read(productProvider.notifier).loadedData?.products
             : null) ??
         [];
+    final isLoadingProducts = displayedProductsAsync.isLoading && displayedProducts.isEmpty;
     final productsNotifier = ref.read(productProvider.notifier);
 
     if (categoriesAsync.error is NoInternetException ||
@@ -109,25 +110,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           SliverToBoxAdapter(
             child: Stack(
               children: [
-                CarouselSlider(
-                  options: CarouselOptions(
+                if (isLoadingProducts)
+                  SizedBox(
                     height: 230.h,
-                    viewportFraction: 1,
-                    autoPlay: true,
-                    autoPlayInterval: const Duration(seconds: 3),
-                    autoPlayAnimationDuration: const Duration(milliseconds: 800),
-                    autoPlayCurve: Curves.easeInOut,
-                    pauseAutoPlayOnTouch: true,
+                    width: double.infinity,
+                    child: const PhotoShimmer(
+                      height: 230,
+                      width: double.infinity,
+                      borderRadius: BorderRadius.zero,
+                    ),
+                  )
+                else
+                  CarouselSlider(
+                    options: CarouselOptions(
+                      height: 230.h,
+                      viewportFraction: 1,
+                      autoPlay: true,
+                      autoPlayInterval: const Duration(seconds: 3),
+                      autoPlayAnimationDuration: const Duration(milliseconds: 800),
+                      autoPlayCurve: Curves.easeInOut,
+                      pauseAutoPlayOnTouch: true,
+                    ),
+                    items: [
+                      Assets.images.chair1,
+                      Assets.images.mackUp,
+                      Assets.images.perfume,
+                    ].map((image) => SizedBox(
+                          width: MediaQuery.sizeOf(context).width,
+                          child: Image.asset(image.path, fit: BoxFit.cover),
+                        )).toList(),
                   ),
-                  items: [
-                    Assets.images.chair1,
-                    Assets.images.mackUp,
-                    Assets.images.perfume,
-                  ].map((image) => SizedBox(
-                        width: MediaQuery.sizeOf(context).width,
-                        child: Image.asset(image.path, fit: BoxFit.cover),
-                      )).toList(),
-                ),
                 Positioned(
                   bottom: 0,
                   left: 0,
@@ -186,7 +198,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ],
             ),
           ),
-          if (displayedProductsAsync.isLoading && displayedProducts.isEmpty)
+          if (isLoadingProducts)
             SliverToBoxAdapter(child: ProductShimmerWidget())
           else if (displayedProductsAsync.hasError && displayedProducts.isEmpty)
             const SliverFillRemaining(
