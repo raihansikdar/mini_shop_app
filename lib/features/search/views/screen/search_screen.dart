@@ -88,7 +88,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     error: (error, stackTrace) => const Center(
                       child: Text('Could not load products'),
                     ),
-                    data: (products) {
+                      data: (productsModel) {
+                        final products = productsModel.products ?? [];
                       if (products.isEmpty) {
                         return const Center(child: Text('No products available'));
                       }

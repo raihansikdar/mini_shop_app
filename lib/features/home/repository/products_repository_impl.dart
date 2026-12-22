@@ -9,17 +9,13 @@ import 'products_repository.dart';
 
 class ProductsRepositoryImpl implements ProductsRepository {
   @override
-  Future<List<Products>> getProducts()async {
+  Future<ProductsModel> getProducts({required int limit, required int skip}) async {
     try{
-      final response = await NetworkCaller.get(url: ApiEndPoint.productsUrl,enableLog: AppConstant.isEnable);
+      final separator = ApiEndPoint.productsUrl.contains('?') ? '&' : '?';
+      final url = '${ApiEndPoint.productsUrl}${separator}limit=$limit&skip=$skip';
+      final response = await NetworkCaller.get(url: url,enableLog: AppConstant.isEnable);
       if(response.isSuccess){
-        final List<dynamic> productJson = response.body['products'];
-
-        final List<Products> products = productJson
-            .map<Products>((json) => Products.fromJson(json))
-            .toList();
-
-        return products;
+        return ProductsModel.fromJson(response.body);
 
       }else{
         throw AppException(response.errorMessage ?? "Failed to  fetch product data");

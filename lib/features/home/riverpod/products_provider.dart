@@ -9,7 +9,7 @@ final _productsRepositoryProvider = Provider<ProductsRepository>((ref) {
   return ProductsRepositoryImpl();
 });
 
-final productProvider = StateNotifierProvider<ProductsNotifier, AsyncValue<List<Products>>>((ref) {
+final productProvider = StateNotifierProvider<ProductsNotifier, AsyncValue<ProductsModel>>((ref) {
   final repository = ref.watch(_productsRepositoryProvider);
   return ProductsNotifier(repository);
 });

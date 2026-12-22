@@ -27,6 +27,30 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   String? _selectedCategorySlug;
+  final ScrollController _productsScrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _productsScrollController.addListener(_loadMoreProducts);
+  }
+
+  void _loadMoreProducts() {
+    if (_selectedCategorySlug != null || !_productsScrollController.hasClients) return;
+
+    final position = _productsScrollController.position;
+    if (position.extentAfter < 400) {
+      ref.read(productProvider.notifier).getProductsList(loadMore: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _productsScrollController
+      ..removeListener(_loadMoreProducts)
+      ..dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,14 +63,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 .map((product) => home.Products.fromJson(product.toJson()))
                 .toList(),
           );
-    final displayedProductsAsync = categoryProductsAsync ?? productsAsync;
+    final allProductsAsync = productsAsync.whenData((model) => model.products ?? []);
+    final displayedProductsAsync = categoryProductsAsync ?? allProductsAsync;
+    final displayedProducts = displayedProductsAsync.asData?.value ??
+        (_selectedCategorySlug == null
+            ? ref.read(productProvider.notifier).loadedData?.products
+            : null) ??
+        [];
 
-    final offlineError = [
-      categoriesAsync.error,
-      displayedProductsAsync.error,
-    ].whereType<Object>().whereType<NoInternetException>().firstOrNull;
-
-    if (offlineError != null) {
+    if (categoriesAsync.error is NoInternetException ||
+        displayedProductsAsync.error is NoInternetException) {
       return Scaffold(
         body: OfflineScreen(
           onPressed: () {
@@ -125,33 +151,42 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
           Gap(5.h),
-          displayedProductsAsync.when(
-            loading: () => const ProductShimmerWidget(),
-            error: (error, stackTrace) => const Center(
-              child: CustomText(text: 'Could not load products'),
+          if (displayedProductsAsync.isLoading && displayedProducts.isEmpty)
+            const Expanded(child: ProductShimmerWidget())
+          else if (displayedProductsAsync.hasError && displayedProducts.isEmpty)
+            const Expanded(
+              child: Center(child: CustomText(text: 'Could not load products')),
+            )
+          else if (displayedProducts.isEmpty)
+            const Expanded(
+              child: Center(child: CustomText(text: 'No products available')),
+            )
+          else
+            Expanded(
+              child: GridView.builder(
+                controller: _selectedCategorySlug == null ? _productsScrollController : null,
+                padding: EdgeInsets.fromLTRB(
+                  16.w,
+                  16.h,
+                  16.w,
+                  16.h + MediaQuery.paddingOf(context).bottom,
+                ),
+                itemCount: displayedProducts.length +
+                    (_selectedCategorySlug == null && ref.read(productProvider.notifier).isLoadingMore ? 2 : 0),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 14.w,
+                  mainAxisSpacing: 14.h,
+                  childAspectRatio: 0.68,
+                ),
+                itemBuilder: (context, index) {
+                  if (index >= displayedProducts.length) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  return ProductCardWidget(product: displayedProducts[index]);
+                },
+              ),
             ),
-            data: (products) {
-
-              if(products.isEmpty){
-               return const Center(child: CustomText(text: 'No products available'));
-              }
-                return Expanded(
-                  child: GridView.builder(
-                      padding: EdgeInsets.all(16.w),
-                      itemCount: products.length,
-                      gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 14.w,
-                        mainAxisSpacing: 14.h,
-                        childAspectRatio: 0.68,
-                      ),
-                      itemBuilder: (context, index) => ProductCardWidget(
-                        product: products[index],
-                      ),
-                    ),
-                );
-            }
-          ),
         ],
       ),
     );
