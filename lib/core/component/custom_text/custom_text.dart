@@ -108,11 +108,7 @@ class CustomText extends StatelessWidget {
   Widget build(BuildContext context) {
     // Premium Compact Typography: 10% balanced slim down across full app
     final effectiveFontSize = fontSize != null ? (fontSize! * 0.90) : 13.5.sp;
-    final effectiveLocale = locale ?? Localizations.localeOf(context);
     final effectiveFontFamily = fontFamily ?? 'Inter';
-        // (effectiveLocale.languageCode == 'bn'
-        //     ? 'NotSerifBengali'
-        //     : 'Inter');
 
     return TextComponent(
       text: text,

@@ -69,6 +69,14 @@ flutter pub get
 flutter run
 ```
 
+## Verification
+
+Static analysis was run with Flutter Analyzer:
+
+```bash
+flutter analyze
+```
+
 ## State management
 
 The app uses **Riverpod** (`flutter_riverpod`). Providers expose feature state to the screens, and `StateNotifier` classes handle actions such as fetching products, searching, changing categories, and updating the cart. Screens watch only the providers they need, so async loading, data, and error states can drive the relevant UI. Riverpod also keeps repository dependencies injectable through providers.

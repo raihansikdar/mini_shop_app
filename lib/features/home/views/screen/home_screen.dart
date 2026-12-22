@@ -166,7 +166,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               padding: EdgeInsets.zero,
                               scrollDirection: Axis.horizontal,
                               itemCount: categories.length + 1,
-                              separatorBuilder: (_, __) => SizedBox(width: 8.w),
+                              separatorBuilder: (_, _) => SizedBox(width: 8.w),
                               itemBuilder: (context, index) {
                                 if (index == 0) {
                                   return CategoryListWidget(
@@ -267,7 +267,7 @@ class _CategoryShimmer extends StatelessWidget {
     return ListView.separated(
       scrollDirection: Axis.horizontal,
       itemCount: 4,
-      separatorBuilder: (_, __) => SizedBox(width: 8.w),
+      separatorBuilder: (_, _) => SizedBox(width: 8.w),
       itemBuilder: (context, index) => CustomShimmerComponent(
         height: 30.h,
         width: 72.w,

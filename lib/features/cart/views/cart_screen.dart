@@ -50,7 +50,7 @@ class CartScreen extends ConsumerWidget {
                   child: ListView.separated(
                     padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 20.h),
                     itemCount: items.length,
-                    separatorBuilder: (_, __) => SizedBox(height: 12.h),
+                  separatorBuilder: (_, _) => SizedBox(height: 12.h),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       final product = item.product;

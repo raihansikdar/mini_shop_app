@@ -4,7 +4,7 @@ import 'package:mini_shop_app/core/utility/style/colors/app_colors.dart';
 
 @immutable
 class CustomStepper extends StatefulWidget {
-  CustomStepper({
+  const CustomStepper({
     super.key,
     required this.lowerLimit,
     required this.upperLimit,
@@ -16,14 +16,28 @@ class CustomStepper extends StatefulWidget {
   final int lowerLimit;
   final int upperLimit;
   final int stepValue;
-  int value;
+  final int value;
   final Function(int) onChange;
 
   @override
-  _CustomStepperState createState() => _CustomStepperState();
+  State<CustomStepper> createState() => _CustomStepperState();
 }
 
 class _CustomStepperState extends State<CustomStepper> {
+  late int _value;
+
+  @override
+  void initState() {
+    super.initState();
+    _value = widget.value;
+  }
+
+  @override
+  void didUpdateWidget(covariant CustomStepper oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.value != widget.value) _value = widget.value;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -49,17 +63,18 @@ class _CustomStepperState extends State<CustomStepper> {
               ),
             ),
             onTap: () {
-              widget.value = widget.value == widget.lowerLimit
-                  ? widget.lowerLimit
-                  : widget.value -= widget.stepValue;
-              widget.onChange(widget.value);
-              setState(() {});
+              setState(() {
+                _value = (_value - widget.stepValue)
+                    .clamp(widget.lowerLimit, widget.upperLimit)
+                    .toInt();
+              });
+              widget.onChange(_value);
             },
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Text(
-              '${widget.value}',
+              '$_value',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 color: context.colors.textPrimaryColor,
               ),
@@ -81,11 +96,12 @@ class _CustomStepperState extends State<CustomStepper> {
               ),
             ),
             onTap: () {
-              widget.value = widget.value == widget.upperLimit
-                  ? widget.upperLimit
-                  : widget.value += widget.stepValue;
-              widget.onChange(widget.value);
-              setState(() {});
+              setState(() {
+                _value = (_value + widget.stepValue)
+                    .clamp(widget.lowerLimit, widget.upperLimit)
+                    .toInt();
+              });
+              widget.onChange(_value);
             },
           ),
         ],

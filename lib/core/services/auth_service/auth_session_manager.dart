@@ -1,5 +1,3 @@
-import 'package:mini_shop_app/config/routes/app_routing.dart';
-import 'package:mini_shop_app/config/routes/routes_path.dart';
 import 'package:mini_shop_app/core/services/auth_service/auth_token_storage.dart';
 
 class AuthSessionManager {

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:mini_shop_app/core/services/network_services/interceptor/auth_interceptor.dart';
-import 'package:mini_shop_app/core/services/network_services/interceptor/debug_Interceptor.dart';
+import 'package:mini_shop_app/core/services/network_services/interceptor/debug_interceptor.dart';
 import 'package:mini_shop_app/core/services/network_services/interceptor/error_interceptor.dart';
 import 'package:mini_shop_app/core/services/network_services/interceptor/internet_interceptor.dart';
 
